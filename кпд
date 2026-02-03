@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KPI Мастер Потолков</title>
+    <style>
+        :root { --green: #28a745; --bg: #d1d1d1; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 10px; color: #333; }
+        
+        .app-container { max-width: 500px; margin: auto; background: white; border-radius: 15px; padding: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+        
+        .header { text-align: center; border-bottom: 2px solid var(--green); margin-bottom: 15px; padding-bottom: 10px; }
+        .header h1 { color: var(--green); margin: 0; font-size: 20px; text-transform: uppercase; }
+
+        /* Таблица адаптирована под мобильный */
+        .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; border-collapse: collapse; min-width: 400px; }
+        th { background: var(--green); color: white; font-size: 10px; padding: 10px 2px; border: 1px solid #ddd; }
+        td { border: 1px solid #eee; padding: 10px 2px; text-align: center; }
+
+        .row-title { text-align: left; background: #f9f9f9; font-weight: bold; font-size: 11px; padding-left: 5px; width: 35%; }
+        .penalty { color: #d32f2f; font-size: 9px; display: block; }
+        .bonus-text { color: var(--green); font-size: 9px; display: block; }
+
+        .name-cell { background: #e8f5e9; font-weight: bold; outline: none; }
+
+        /* Группа из 5 галочек */
+        .cb-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; justify-items: center; }
+        /* Делаем 2 во втором ряду для удобства */
+        .cb-group input { width: 22px; height: 22px; margin: 0; accent-color: var(--green); cursor: pointer; }
+
+        /* Итоги */
+        .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .summary-box { background: #f1f1f1; border-radius: 10px; padding: 10px; text-align: center; border: 1px solid #ccc; }
+        .sum-name { font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #666; }
+        .sum-val { font-size: 22px; font-weight: bold; }
+
+        .actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        button { padding: 15px; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; color: white; }
+        .btn-reset { background: #6c757d; }
+        .btn-print { background: var(--green); }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>🛠 МАСТЕР ПОТОЛКОВ</h1>
+        <small>Таблица KPI (5 отметок)</small>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ПРАВИЛА</th>
+                    <th contenteditable="true" class="name-cell" id="n1" oninput="saveAll()">СЕРГЕЙ</th>
+                    <th contenteditable="true" class="name-cell" id="n2" oninput="saveAll()">САША</th>
+                    <th contenteditable="true" class="name-cell" id="n3" oninput="saveAll()">НИКИТА</th>
+                    <th contenteditable="true" class="name-cell" id="n4" oninput="saveAll()">ДАНИЛА</th>
+                </tr>
+            </thead>
+            <tbody id="main-table">
+                </tbody>
+        </table>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-box"><div id="sn1" class="sum-name">СЕРГЕЙ</div><div id="sv1" class="sum-val">0%</div></div>
+        <div class="summary-box"><div id="sn2" class="sum-name">САША</div><div id="sv2" class="sum-val">0%</div></div>
+        <div class="summary-box"><div id="sn3" class="sum-name">НИКИТА</div><div id="sv3" class="sum-val">0%</div></div>
+        <div class="summary-box"><div id="sn4" class="sum-name">ДАНИЛА</div><div id="sv4" class="sum-val">0%</div></div>
+    </div>
+
+
+<div class="actions">
+        <button class="btn-print" onclick="window.print()">СОХРАНИТЬ ОТЧЕТ (PDF)</button>
+        <button class="btn-reset" onclick="resetData()">ОЧИСТИТЬ ВСЁ</button>
+    </div>
+</div>
+
+<script>
+    const rules = [
+        ["Опоздание", -1], ["Товар", -20], ["Беспорядок", -15], 
+        ["Порча", -10], ["Недостача", -15], ["Видео", -15], 
+        ["Жалобы", -4], ["Указания", -5], ["Выдача", -10], ["🚀
